@@ -1,7 +1,22 @@
-/* ===================================
-   NEROSMART LANDING PAGE STYLES
-   Optimal Performance Through Optimal Physiology
-   =================================== */
+/*
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                            NEUROSMART INC.                                    ║
+║                         MAIN STYLESHEET (style.css)                           ║
+║                    Optimal Performance Through Optimal Physiology             ║
+║                                                                               ║
+║  © 2025 NeuroSmart Inc. All Rights Reserved.                                 ║
+║                                                                               ║
+║  CONFIDENTIAL AND PROPRIETARY                                                ║
+║  This code is the property of NeuroSmart Inc.                                ║
+║  Unauthorized copying, distribution, or use is strictly prohibited.          ║
+║                                                                               ║
+║  Website: https://www.neurosmartinc.com                                      ║
+║  Contact: info@neurosmartinc.com                                             ║
+║                                                                               ║
+║  Built with precision and care for high-performance individuals.             ║
+║  Born at Stanford. Built for those who serve.                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+*/
 
 /* ===================================
    CSS RESET & BASE STYLES
@@ -65,14 +80,12 @@ h1, h2, h3, h4, h5, h6 {
    NAVIGATION
    =================================== */
 .nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+   
+    position: relative;
     background: rgba(10, 14, 39, 0.95);
     backdrop-filter: blur(10px);
     z-index: 1000;
-    padding: 20px 0;
+   
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -80,9 +93,31 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+   
+     padding: 20px 0;
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    text-decoration: none;
+}
+
+.logo:hover {
+    opacity: 0.85;
+}
+
+.logo-image {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-text {
     font-size: 24px;
     font-weight: 900;
     color: var(--text-primary);
@@ -252,7 +287,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero {
     background: #0a0e1a;
     min-height: 100vh;
-    padding: 140px 0 80px;
+    padding: 100px 0 80px;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -368,7 +403,8 @@ h1, h2, h3, h4, h5, h6 {
 /* Eyebrow */
 .hero-eyebrow {
     margin-bottom: 32px;
-    animation: fadeInDown 0.8s ease-out;
+    opacity: 0;
+    animation: fadeInDown 0.8s ease-out forwards;
 }
 
 .eyebrow-badge {
@@ -628,23 +664,26 @@ h1, h2, h3, h4, h5, h6 {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    opacity: 0.6;
+    opacity: 1;
     animation: bounce 2s ease-in-out infinite;
+    z-index: 10;
 }
 
 .scroll-line {
     width: 2px;
     height: 40px;
-    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.5), transparent);
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.9), transparent);
     animation: scrollLine 2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
 .scroll-text {
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.9);
     font-weight: 600;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
 @keyframes scrollLine {
@@ -3525,12 +3564,10 @@ canvas {
     margin-bottom: 20px;
 }
 
-.footer-logo i {
-    font-size: 28px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+.footer-logo-image {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
 }
 
 .footer-brand h3 {
@@ -3754,7 +3791,7 @@ canvas {
 
 @media (max-width: 640px) {
     .hero {
-        padding: 120px 0 60px;
+        padding: 90px 0 60px;
         min-height: auto;
     }
 
@@ -3841,6 +3878,14 @@ canvas {
 
     .nav-menu {
         display: none; /* Simple hide for mobile - add hamburger menu if needed */
+    }
+
+    .logo-text {
+        display: none;
+    }
+
+    .logo-image {
+        height: 36px;
     }
 
     .footer-links {

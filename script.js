@@ -1,6 +1,22 @@
-// ===================================
-// NEUROSMART INC - INTERACTIVE EFFECTS
-// ===================================
+/*
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                            NEUROSMART INC.                                    ║
+║                      INTERACTIVE EFFECTS (script.js)                          ║
+║                    Optimal Performance Through Optimal Physiology             ║
+║                                                                               ║
+║  © 2025 NeuroSmart Inc. All Rights Reserved.                                 ║
+║                                                                               ║
+║  CONFIDENTIAL AND PROPRIETARY                                                ║
+║  This code is the property of NeuroSmart Inc.                                ║
+║  Unauthorized copying, distribution, or use is strictly prohibited.          ║
+║                                                                               ║
+║  Website: https://www.neurosmartinc.com                                      ║
+║  Contact: info@neurosmartinc.com                                             ║
+║                                                                               ║
+║  Built with precision and care for high-performance individuals.             ║
+║  Born at Stanford. Built for those who serve.                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+*/
 
 // Smooth Scrolling for Navigation Links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -45,7 +61,8 @@ const animateOnScroll = new IntersectionObserver((entries) => {
 // Setup scroll-triggered animations on page load
 document.addEventListener('DOMContentLoaded', () => {
     // Handle Animate.css elements - remove animate__animated initially, add data-animate marker
-    const animatedElements = document.querySelectorAll('.animate__animated:not(.animate__infinite)');
+    // Exclude elements inside .hero section as they should animate immediately on page load
+    const animatedElements = document.querySelectorAll('.animate__animated:not(.animate__infinite):not(.hero .animate__animated)');
     animatedElements.forEach(el => {
         // Store that this element should animate
         el.setAttribute('data-animate', 'true');
